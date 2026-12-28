@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronda Viária Indaiatuba</title>
+<meta name="description" content="Proposta da DR Tecnologia para o Indaiatuba Sandbox: câmeras dos ônibus encontram buracos, faixas apagadas e problemas de sinalização e abrem chamados com foto e localização.">
+<meta property="og:title" content="Ronda Viária Indaiatuba — proposta para o Indaiatuba Sandbox">
+<meta property="og:description" content="Os ônibus que já circulam pela cidade viram inspetores das ruas. Prova de conceito com ruas de Indaiatuba.">
+<meta property="og:image" content="https://danielbarretomei-cell2.github.io/ronda-viaria/img/video-capa.jpg">
+<meta property="og:type" content="website">
+
+<meta name="claude:search" content="Proposta de teste para o programa Indaiatuba Sandbox: as câmeras e o GPS dos ônibus urbanos detectam com inteligência artificial buracos, faixas apagadas e placas danificadas e abrem chamados georreferenciados para a Prefeitura. Página de proposta com ilustração de para-brisa de ônibus, etapas, referências de outras cidades, plano de teste, proteção de dados e plano de descontinuidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eceae4);--soft:light-dark(#5b6068,#a6abb2);--line:light-dark(#dfe1e4,#2c3036);--asf:#1e2125;--asf2:#2a2e33;--yel:#ffc72c;--red:#e5322d;--card:light-dark(#f4f4f2,#1a1d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px;line-height:1.15}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--asf);color:#f3f1ea}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#cfd2d6;font-size:18px}
+.tag{display:inline-block;background:var(--yel);color:#17191c;font-weight:600;padding:4px 10px;border-radius:3px;margin-bottom:18px;font-size:15px}
+.hero svg{width:100%;height:auto;display:block;border-radius:10px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
+.facts b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--yel)}
+.facts span{font-size:15px;color:#cfd2d6}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2px;margin-top:24px;background:var(--line);border-radius:8px;overflow:hidden}
+.steps div{background:var(--bg);padding:20px}
+.steps b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--red);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.item{background:var(--card);border-radius:8px;padding:18px 20px}
+.item p{margin:0;color:var(--soft);font-size:16px}
+.ref{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.ref strong{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.ref p{margin:0}
+.yelband{background:var(--yel);color:#17191c}
+.yelband p{color:#2b2b2b}
+.big{font:700 clamp(44px,7vw,84px)/1 "Barlow Condensed",sans-serif}
+.flex{border-top:2px solid #17191c;padding-top:14px}
+.time{margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}
+.bar{background:var(--card);border-radius:6px;height:40px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--asf2);border-radius:6px;color:#f3f1ea;font-style:normal;font-size:14px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+:root[data-theme=dark] .bar i{background:#3a4048}
+.kpi{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px}
+.kpi b{color:var(--red);white-space:nowrap}
+ul{padding-left:1.2em;margin:0 0 1em}li{margin-bottom:.4em;max-width:68ch}
+.demo{background:var(--asf);color:#f3f1ea}
+.demo p{color:#cfd2d6}
+.pending{border:2px dashed #555b63;border-radius:10px;padding:28px;margin-top:20px}
+.blank{display:inline-block;min-width:12ch;border-bottom:1px solid var(--soft);color:var(--soft)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+footer{background:var(--asf);color:#cfd2d6;font-size:15px}
+footer p{max-width:none}
+@media(max-width:860px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.ref{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+.facts.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:22px 0}
+.facts.dk b{color:var(--yel)}.facts.dk div{border-left:4px solid var(--yel);padding-left:12px;color:#cfd2d6}
+.mapa{margin:20px 0}.mapa img{width:100%;height:auto;border-radius:6px;display:block}.mapa figcaption,.demo .sm{font-size:14px;color:#a6abb2}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.pf{margin:0;background:var(--asf2);border-radius:6px;overflow:hidden}.pf img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pf figcaption{padding:8px 10px;font-size:14px}.pf b{display:block}.pf span{color:#a6abb2;font-size:13px}
+.nota{border-top:1px solid #3a3f45;margin-top:20px;padding-top:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<div>
+<span class="tag">Proposta ao Indaiatuba Sandbox · Chamamento 031/2026</span>
+<h1>Os ônibus que já rodam a cidade todo dia passam a inspecionar as ruas</h1>
+<p>A Ronda Viária usa as câmeras e o GPS que a frota do transporte coletivo já tem para encontrar, com inteligência artificial, buracos, faixas de pedestre apagadas, placas caídas ou encobertas e semáforos apagados. Cada problema vira um chamado com foto, endereço e ponto no mapa, com rostos e placas de carro borrados. Quando a equipe conserta, o próprio ônibus confirma o reparo na passagem seguinte.</p>
+<div class="facts">
+<div><b>78</b><span>ônibus com câmera e GPS</span></div>
+<div><b>0</b><span>câmera nova comprada</span></div>
+<div><b>R$ 0</b><span>de dinheiro público no teste</span></div>
+</div>
+</div>
+<svg viewBox="0 0 640 440" role="img" aria-label="Vista do para-brisa de um ônibus: a inteligência artificial marca um buraco, uma faixa de pedestre apagada e uma placa encoberta por mato">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3e6"/><stop offset="1" stop-color="#d9ecf5"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f66"/><stop offset="1" stop-color="#34383d"/></linearGradient>
+<clipPath id="win"><rect x="20" y="20" width="600" height="340" rx="18"/></clipPath>
+</defs>
+<rect width="640" height="440" fill="#111316"/>
+<g clip-path="url(#win)">
+<rect x="20" y="20" width="600" height="340" fill="url(#sky)"/>
+<path d="M20 170 L140 150 L220 160 L300 140 L400 155 L500 138 L620 160 L620 190 L20 190Z" fill="#a9c9a0"/>
+<rect x="40" y="128" width="70" height="52" fill="#e9e1d2"/><rect x="40" y="120" width="70" height="10" fill="#c5583f"/>
+<rect x="500" y="118" width="90" height="62" fill="#efe9dc"/><rect x="500" y="110" width="90" height="10" fill="#7d8b96"/>
+<rect x="52" y="142" width="14" height="14" fill="#7b9db3"/><rect x="82" y="142" width="14" height="14" fill="#7b9db3"/>
+<rect x="514" y="134" width="16" height="16" fill="#7b9db3"/><rect x="554" y="134" width="16" height="16" fill="#7b9db3"/>
+<path d="M20 190 L620 190 L620 360 L20 360Z" fill="#9aa08c"/>
+<path d="M290 190 L350 190 L620 360 L20 360Z" fill="url(#road)"/>
+<path d="M318 200 L322 200 L324 214 L316 214Z M314 228 L326 228 L330 252 L310 252Z M306 274 L334 274 L342 314 L298 314Z" fill="#ffc72c"/>
+<g fill="#f4f4f0">
+<path d="M150 296 L185 296 L172 318 L134 318Z" opacity=".95"/>
+<path d="M205 296 L240 296 L232 318 L194 318Z" opacity=".35"/>
+<path d="M260 296 L295 296 L292 318 L254 318Z" opacity=".25"/>
+<path d="M345 296 L380 296 L386 318 L348 318Z" opacity=".3"/>
+<path d="M400 296 L435 296 L446 318 L408 318Z" opacity=".9"/>
+<path d="M455 296 L490 296 L506 318 L468 318Z" opacity=".4"/>
+</g>
+<ellipse cx="398" cy="250" rx="34" ry="9" fill="#24272b"/><ellipse cx="398" cy="248" rx="28" ry="6" fill="#16181a"/>
+<rect x="556" y="196" width="5" height="70" fill="#8a8f95" transform="rotate(14 558 266)"/>
+<rect x="538" y="180" width="40" height="30" rx="3" fill="#1f5fae" transform="rotate(14 558 266)"/>
+<path d="M520 230 q20 -40 40 -10 q15 -30 35 5 q10 30 -20 40 q-35 10 -55 -35Z" fill="#5f8b4c"/>
+<path d="M530 250 q25 -30 50 -5 q-20 25 -50 5Z" fill="#4d7a3d"/>
+</g>
+<g fill="none" stroke-width="3">
+<rect x="356" y="232" width="84" height="32" stroke="#e5322d"/>
+<rect x="128" y="288" width="386" height="38" stroke="#ffc72c"/>
+<rect x="512" y="172" width="88" height="104" stroke="#ff8a3d"/>
+</g>
+<g font-family="Barlow, sans-serif" font-size="15" font-weight="600">
+<rect x="356" y="210" width="122" height="22" fill="#e5322d"/><text x="363" y="226" fill="#fff">Buraco · 91%</text>
+<rect x="128" y="326" width="168" height="22" fill="#ffc72c"/><text x="135" y="342" fill="#17191c">Faixa apagada · 84%</text>
+<rect x="452" y="150" width="148" height="22" fill="#ff8a3d"/><text x="459" y="166" fill="#17191c">Placa encoberta · 78%</text>
+</g>
+<rect x="20" y="20" width="600" height="340" rx="18" fill="none" stroke="#2c3035" stroke-width="8"/>
+<path d="M0 380 Q320 352 640 380 L640 440 L0 440Z" fill="#1b1e22"/>
+<circle cx="44" cy="404" r="6" fill="#e5322d"/>
+<text x="58" y="409" font-family="Barlow, sans-serif" font-size="15" fill="#cfd2d6">Câmera frontal · GPS -23,09 / -47,21</text>
+</svg>
+</div>
+<p style="font-size:14px;margin-top:14px;color:#9ea3a9">Ilustração do funcionamento. Os percentuais são exemplos de confiança do modelo, não resultados medidos.</p>
+</header>
+
+<nav aria-label="Seções"><div class="scroll">
+<a href="#problema">Problema</a><a href="#como">Como funciona</a><a href="#detecta">O que detecta</a><a href="#demo">Prova de conceito</a><a href="#referencias">Outras cidades</a><a href="#sandbox">Por que o sandbox</a><a href="#teste">Plano do teste</a><a href="#indicadores">Indicadores</a><a href="#dados">Proteção de dados</a><a href="#riscos">Riscos</a><a href="#custos">Custos</a><a href="#descontinuidade">Descontinuidade</a><a href="#proponente">Proponente</a>
+</div></nav>
+
+<section class="band" id="problema"><div class="in two">
+<div>
+<h2>Hoje a rua só é consertada depois que alguém reclama</h2>
+<p>A conservação de vias depende de pedidos de moradores e de rondas de fiscais. O problema é encontrado tarde, quando o buraco já cresceu, a faixa já sumiu ou a placa já está escondida pela vegetação. Ruas onde ninguém reclama ficam de fora, e a Prefeitura não tem um retrato atualizado do estado de toda a malha.</p>
+<p>Indaiatuba tem uma frota de veículos que cresceu cerca de 36% em dez anos, mais de 70 km de ciclovias e programas de travessia segura para idosos. Faixa de pedestre apagada e buraco na pista são riscos diretos para pedestres, ciclistas e motociclistas.</p>
+</div>
+<div>
+<h3>O que já existe e pode ser aproveitado</h3>
+<ul>
+<li>78 ônibus do transporte coletivo com GPS e cerca de 300 câmeras, já ligadas ao centro de monitoramento da Guarda Civil.</li>
+<li>Os ônibus passam todos os dias nas mesmas avenidas e corredores, cobrindo de forma contínua as vias mais movimentadas da cidade.</li>
+<li>Rede municipal de fibra óptica e pontos de Wi-Fi público para transmitir os dados.</li>
+</ul>
+<p>A Ronda Viária não instala câmeras nem pede investimento: dá uma segunda utilidade às imagens que a cidade já produz.</p>
+</div>
+</div></section>
+
+<section class="band" id="como" style="background:var(--card)"><div class="in">
+<h2>Da imagem ao conserto, sem depender de reclamação</h2>
+<div class="steps">
+<div><b>1</b><h3>Captura</h3>O ônibus faz sua linha normal. A câmera frontal grava e o GPS registra a posição a cada segundo.</div>
+<div><b>2</b><h3>Detecção</h3>A inteligência artificial analisa os quadros e marca os defeitos da via, com grau de confiança.</div>
+<div><b>3</b><h3>Anonimização</h3>Rostos e placas de carro são borrados antes de qualquer imagem ser guardada ou mostrada.</div>
+<div><b>4</b><h3>Chamado</h3>Detecções repetidas no mesmo ponto viram um chamado com foto, endereço e prioridade, num painel da Prefeitura.</div>
+<div><b>5</b><h3>Confirmação</h3>Depois do reparo, a próxima passagem do ônibus confirma que o problema sumiu e o chamado é fechado.</div>
+</div>
+</div></section>
+
+<section class="band" id="detecta"><div class="in">
+<h2>Seis tipos de problema, priorizados pelo risco</h2>
+<div class="grid">
+<div class="item"><h3>Buraco e afundamento</h3><p>Prioridade alta em corredores de ônibus, ciclovias e rotas de motocicleta.</p></div>
+<div class="item"><h3>Faixa de pedestre apagada</h3><p>Mede quanto da pintura sumiu; prioriza escolas, postos de saúde e travessias de idosos.</p></div>
+<div class="item"><h3>Sinalização de solo apagada</h3><p>Linhas de divisão de pista, PARE e lombadas sem pintura.</p></div>
+<div class="item"><h3>Placa caída ou encoberta</h3><p>Placas tortas, derrubadas ou escondidas por árvores e mato.</p></div>
+<div class="item"><h3>Semáforo apagado</h3><p>Grupo focal sem luz detectado na passagem do ônibus.</p></div>
+<div class="item"><h3>Obstáculo na via</h3><p>Entulho, galho caído ou descarte irregular na pista ou na calçada.</p></div>
+</div>
+</div></section>
+
+<section class="band demo" id="demo"><div class="in">
+<h2>Prova de conceito com ruas de Indaiatuba</h2>
+<p>Em 28/12/2026 um veículo com câmeras percorreu cerca de 10 minutos de ruas de Indaiatuba, do Centro ao Jardim Residencial Dona Lucilla, passando pelo Parque Ecológico, simulando o ponto de vista de um ônibus. O protótipo processou o vídeo da câmera frontal quadro a quadro, marcou os pontos suspeitos e cada um foi conferido por uma pessoa antes de entrar no mapa, como prevê a primeira etapa do teste.</p>
+<div class="facts dk"><div><b>~6 km</b>de vias percorridas</div><div><b>69</b>pontos suspeitos levantados pelo modelo</div><div><b>10</b>problemas confirmados na revisão</div></div>
+<div class="pending" id="video-pendente"><h3>Vídeo da prova de conceito em processamento</h3><p>A montagem do trajeto gravado está passando pela etapa de anonimização (placas e pessoas borradas) e será incluída aqui em seguida. O mapa e as fotos abaixo já mostram os problemas encontrados.</p></div>
+<figure class="mapa"><img src="img/mapa-poc.png" alt="Mapa do trajeto da prova de conceito no Centro e na zona oeste de Indaiatuba, com os 10 problemas numerados"><figcaption>Trajeto gravado (amarelo) e problemas confirmados. Base cartográfica © OpenStreetMap. Trajeto reconstruído a partir do mapa do percurso, sem GPS no veículo; a posição de cada ponto é aproximada.</figcaption></figure>
+<p class="sm"><b>Encontrado:</b> 4 faixas de pedestre apagadas · 2 trechos com fissuras · 2 remendos ou afundamentos · 1 sinalização de solo apagada · 1 trecho de asfalto desgastado.</p>
+<div class="pgrid">
+<figure class="pf"><img src="img/p01.jpg" alt="Faixa de pedestre apagada na Avenida Nove de Dezembro" loading="lazy"><figcaption><b>1. Faixa de pedestre apagada</b><span>Avenida Nove de Dezembro · Centro · 15:17:12</span></figcaption></figure>
+<figure class="pf"><img src="img/p02.jpg" alt="Fissuras no asfalto na Rua Bernardino de Campos" loading="lazy"><figcaption><b>2. Fissuras no asfalto</b><span>Rua Bernardino de Campos · Centro · 15:17:44</span></figcaption></figure>
+<figure class="pf"><img src="img/p03.jpg" alt="Faixa de pedestre apagada na Rua Bernardino de Campos" loading="lazy"><figcaption><b>3. Faixa de pedestre apagada</b><span>Rua Bernardino de Campos · Centro · 15:19:16</span></figcaption></figure>
+<figure class="pf"><img src="img/p04.jpg" alt="Fissuras no asfalto na Rua Bernardino de Campos" loading="lazy"><figcaption><b>4. Fissuras no asfalto</b><span>Rua Bernardino de Campos · Centro · 15:19:30</span></figcaption></figure>
+<figure class="pf"><img src="img/p05.jpg" alt="Remendo / afundamento na Rua Bernardino de Campos" loading="lazy"><figcaption><b>5. Remendo / afundamento</b><span>Rua Bernardino de Campos · Centro · 15:20:04</span></figcaption></figure>
+<figure class="pf"><img src="img/p06.jpg" alt="Faixa de pedestre apagada na Rua Bernardino de Campos" loading="lazy"><figcaption><b>6. Faixa de pedestre apagada</b><span>Rua Bernardino de Campos · Centro · 15:20:14</span></figcaption></figure>
+<figure class="pf"><img src="img/p07.jpg" alt="Sinalização de solo apagada na Rua Christiano Steffen" loading="lazy"><figcaption><b>7. Sinalização de solo apagada</b><span>Rua Christiano Steffen · Centro · 15:20:40</span></figcaption></figure>
+<figure class="pf"><img src="img/p08.jpg" alt="Remendo / afundamento na Rua Christiano Steffen" loading="lazy"><figcaption><b>8. Remendo / afundamento</b><span>Rua Christiano Steffen · Centro · 15:21:00</span></figcaption></figure>
+<figure class="pf"><img src="img/p09.jpg" alt="Faixa de pedestre apagada na Rua Christiano Steffen" loading="lazy"><figcaption><b>9. Faixa de pedestre apagada</b><span>Rua Christiano Steffen · Centro · 15:21:02</span></figcaption></figure>
+<figure class="pf"><img src="img/p10.jpg" alt="Asfalto desgastado na Avenida Fábio Ferraz Bicudo" loading="lazy"><figcaption><b>10. Asfalto desgastado</b><span>Avenida Fábio Ferraz Bicudo · Dona Lucilla · 15:23:34</span></figcaption></figure>
+</div>
+<div class="nota"><h3>O que a prova de conceito mostrou</h3><p>O modelo genérico, sem treino com imagens da cidade, levantou 69 pontos suspeitos, e só 10 se confirmaram: sombras de postes, juntas e asfalto escuro geram muitos alarmes falsos. Por isso o teste começa com revisão humana de cada chamado e usa as próprias imagens confirmadas para treinar o modelo com as ruas de Indaiatuba. Nas cidades de referência, esse ajuste levou a precisão de cerca de 50% para mais de 90%.</p></div>
+</div></section>
+
+<section class="band" id="referencias"><div class="in">
+<h2>Cidades que já fazem, e o que Indaiatuba faria primeiro</h2>
+<p>Inspeção de ruas com câmeras e inteligência artificial já funciona em cidades de referência. Não foi encontrada cidade brasileira que use a frota de ônibus para isso.</p>
+<div class="ref"><strong>Memphis, EUA</strong><p>Começou analisando o vídeo das câmeras já instaladas nos ônibus do transporte público para encontrar buracos e avisar as equipes. A precisão do modelo subiu de cerca de 50% para mais de 90% conforme foi ajustado; depois a cidade levou as câmeras para varredeiras e veículos da prefeitura.</p></div>
+<div class="ref"><strong>Nova Gales do Sul, Austrália</strong><p>Piloto com câmeras em veículos de transporte público e de prefeituras classifica faixas apagadas e buracos e entrega um retrato do estado das vias a cada duas semanas.</p></div>
+<div class="ref"><strong>San Jose, EUA</strong><p>Piloto de 2023 e 2024 com câmeras em veículos da cidade: 97% de acerto na detecção de buracos. Lixo e veículos abandonados tiveram resultado pior, o que orienta começar pelos itens mais confiáveis.</p></div>
+<div class="ref"><strong>Atlanta, EUA</strong><p>Varredura com sensores apontou os trechos a recapear; depois das obras, a cidade relatou 60% menos buracos nesses corredores.</p></div>
+<div class="ref"><strong>Curitiba, Brasil</strong><p>A Zeladoria Digital usa carros com câmera e sensor que percorrem cerca de 96% das vias por mês e abrem chamados automaticamente. Usa veículos dedicados; a Ronda Viária usa os ônibus que já circulam.</p></div>
+</div></section>
+
+<section class="band yelband" id="sandbox"><div class="in">
+<h2>Por que precisa do sandbox</h2>
+<p>A tecnologia existe; o que falta é autorização para usá-la com os ativos e os fluxos da cidade. O teste depende de regras municipais que hoje não preveem esse uso.</p>
+<div class="grid">
+<div class="flex"><h3>Uso das imagens da frota</h3><p>Autorizar, por prazo limitado, que imagens das câmeras dos ônibus da concessão sejam usadas para zeladoria viária, além da finalidade de segurança, com termo junto à concessionária.</p></div>
+<div class="flex"><h3>Chamado aberto por máquina</h3><p>Aceitar no fluxo oficial de zeladoria chamados gerados automaticamente, com foto e coordenada, sem um cidadão como solicitante.</p></div>
+<div class="flex"><h3>Equipamento na frota</h3><p>Permitir, se necessário, um pequeno computador de bordo em alguns ônibus participantes, fora das regras usuais de vistoria e instalação.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="teste"><div class="in">
+<h2>Teste de 12 meses, crescendo por etapas</h2>
+<div class="time">
+<div class="row"><span>Meses 1 e 2</span><div class="bar"><i style="left:0;width:17%">5 ônibus, 2 linhas</i></div></div>
+<div class="row"><span>Meses 3 a 5</span><div class="bar"><i style="left:17%;width:25%">Todas as linhas de uma região</i></div></div>
+<div class="row"><span>Meses 6 a 11</span><div class="bar"><i style="left:42%;width:50%">Frota inteira e confirmação automática do reparo</i></div></div>
+<div class="row"><span>Mês 12</span><div class="bar"><i style="left:92%;width:8%">Relatório</i></div></div>
+</div>
+<p>Na primeira etapa, as detecções são conferidas uma a uma pela equipe técnica e por servidores da área de vias. Só os tipos com acerto comprovado passam a abrir chamados automaticamente.</p>
+</div></section>
+
+<section class="band" id="indicadores" style="background:var(--card)"><div class="in two">
+<div>
+<h2>O que será medido</h2>
+<p>As metas são pontos de partida para o teste; os valores reais serão medidos e publicados nos relatórios.</p>
+</div>
+<div>
+<div class="kpi"><span>Acerto das detecções conferidas pela equipe</span><b>meta ≥ 85%</b></div>
+<div class="kpi"><span>Vias com linha de ônibus inspecionadas por semana</span><b>meta ≥ 90%</b></div>
+<div class="kpi"><span>Tempo entre o surgimento do problema e o chamado</span><b>meta ≤ 7 dias</b></div>
+<div class="kpi"><span>Chamados automáticos em relação aos abertos por moradores</span><b>medido</b></div>
+<div class="kpi"><span>Reparos confirmados pela passagem seguinte do ônibus</span><b>medido</b></div>
+<div class="kpi"><span>Custo por quilômetro de via inspecionado</span><b>medido</b></div>
+</div>
+</div></section>
+
+<section class="band" id="dados"><div class="in two">
+<div>
+<h2>Proteção de dados desde o desenho</h2>
+<p>O objetivo é olhar a rua, não as pessoas. Nenhum rosto ou placa de carro é identificado, guardado ou entregue.</p>
+</div>
+<ul>
+<li>Rostos e placas são borrados automaticamente antes de a imagem ser salva; sem reconhecimento facial e sem leitura de placas.</li>
+<li>O vídeo bruto é descartado após o processamento; ficam só as fotos anonimizadas de cada detecção e as coordenadas.</li>
+<li>Dados hospedados no Brasil, acesso por perfil e registro de quem acessou.</li>
+<li>Registros do teste mantidos por 5 anos, como exige o programa, e relatório de impacto à proteção de dados entregue antes do início.</li>
+<li>Encarregado de dados da proponente: <span class="blank">a indicar</span></li>
+</ul>
+</div></section>
+
+<section class="band" id="riscos" style="background:var(--card)"><div class="in">
+<h2>Riscos e como são controlados</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Risco</th><th>Controle</th></tr></thead>
+<tbody>
+<tr><td>Falso alarme gerar trabalho à toa</td><td>Chamado só após detecção repetida no mesmo ponto em passagens diferentes; conferência humana na primeira etapa.</td></tr>
+<tr><td>Exposição de pessoas nas imagens</td><td>Borramento antes do armazenamento, descarte do vídeo bruto, sem reconhecimento facial.</td></tr>
+<tr><td>Interferência na operação dos ônibus</td><td>Nenhuma mudança em rota, horário ou equipamento de segurança; uso apenas de cópia das imagens.</td></tr>
+<tr><td>Imagem ruim por chuva ou à noite</td><td>Quadros com baixa visibilidade são descartados; o problema é confirmado na próxima passagem com boa luz.</td></tr>
+<tr><td>Dependência da proponente</td><td>Dados entregues em formatos abertos e plano de saída definido antes do início.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="custos"><div class="in two">
+<div>
+<h2>Sem custo para a Prefeitura no teste</h2>
+<p>Todos os custos do teste ficam com a proponente: software, processamento, eventuais equipamentos de bordo, seguro de responsabilidade civil e garantia exigidos pelo programa. A Prefeitura entra com acesso às imagens, um ponto focal na área de vias e a validação das detecções.</p>
+</div>
+<div>
+<h3>Depois do teste</h3>
+<p>Se os resultados forem comprovados, o serviço pode seguir por assinatura cobrada por quilômetro de via monitorada, contratada pelos meios previstos em lei para soluções inovadoras, sem direito automático de contratação. O mesmo serviço pode ser oferecido a concessionárias de rodovias e a outras cidades da região.</p>
+</div>
+</div></section>
+
+<section class="band" id="descontinuidade" style="background:var(--card)"><div class="in">
+<h2>Se o teste parar, nada fica para trás</h2>
+<div class="steps">
+<div><b>1</b>Chamados abertos e histórico entregues à Prefeitura em planilha e mapa abertos.</div>
+<div><b>2</b>Equipamentos de bordo, se houver, retirados em até 15 dias.</div>
+<div><b>3</b>Dados apagados dos servidores da proponente, com termo de eliminação.</div>
+<div><b>4</b>A frota segue igual: as câmeras e o GPS continuam com suas funções de sempre.</div>
+</div>
+</div></section>
+
+<section class="band" id="proponente"><div class="in two">
+<div>
+<h2>Proponente</h2>
+<p><strong>DR Tecnologia e Consultoria Ltda.</strong><br>CNPJ 44.352.835/0001-86<br>Sede em Indaiatuba (SP), desde 2021<br>Desenvolvimento de software e consultoria em tecnologia da informação</p>
+</div>
+<div>
+<h3>Equipe responsável</h3>
+<p>Responsável técnico e representante: <b>Daniel Barreto</b><br>Perfil profissional: <a href="https://www.linkedin.com/in/daniel-b-7a795728/" target="_blank" rel="noopener">LinkedIn</a><br>E-mail: <a href="mailto:daniel.barreto.mei@gmail.com">daniel.barreto.mei@gmail.com</a><br>Telefone e WhatsApp: <a href="tel:+5511966970108">(11) 96697-0108</a></p>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<p>Proposta da DR Tecnologia e Consultoria Ltda. para o programa Indaiatuba Sandbox (Chamamento Público 031/2026). Documento da proponente; não é publicação da Prefeitura de Indaiatuba.</p>
+<p>Fontes: dados da frota e das câmeras dos ônibus (Diário do Transporte, jun. e set. 2026); Memphis (Google Cloud e Route Fifty); Nova Gales do Sul (Transport for NSW); San Jose (Mineta Transportation Institute); Atlanta (Axios, set. 2026); Curitiba (Prefeitura de Curitiba).</p>
+</div></footer>
+
+</body>
+</html>
